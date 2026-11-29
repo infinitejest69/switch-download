@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch — the card game for Android</title>
+<meta name="description" content="Switch: a fast two-player shedding card game for Android. Play the computer or a friend over Wi-Fi. Free, no ads, no accounts.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --felt: #1f5a3a; --felt-dark: #143d27; --surface: #252d28; --on-surface: #e0e4de;
+    --muted: #c0c9c1; --primary: #f4c04e; --on-primary: #402d00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--on-surface); line-height: 1.55;
+    font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at 50% 30%, var(--felt) 0%, var(--felt-dark) 75%) fixed;
+  }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { display: flex; gap: 20px; align-items: center; }
+  header img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 6px 20px #0006; }
+  h1 { margin: 0; font-size: 56px; line-height: 1; color: var(--primary); letter-spacing: .5px; }
+  .tag { margin: 6px 0 0; color: var(--muted); font-size: 18px; }
+  .download {
+    margin: 36px 0 12px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+    background: #0003; border-radius: 28px; padding: 24px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 18px;
+    padding: 14px 28px; border-radius: 999px; min-height: 48px;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .qr { background: #fff; border-radius: 16px; padding: 10px; width: 140px; height: 140px; }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .qrnote { color: var(--muted); font-size: 14px; max-width: 220px; }
+  .shots { display: flex; gap: 18px; overflow-x: auto; padding: 18px 2px; scroll-snap-type: x mandatory; }
+  .shots img { height: 460px; border-radius: 20px; box-shadow: 0 8px 26px #0007; scroll-snap-align: start; }
+  section { margin-top: 40px; }
+  h2 { color: var(--primary); font-size: 24px; margin: 0 0 12px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border-radius: 20px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { color: var(--muted); margin: 6px 0; }
+  a { color: var(--primary); }
+  .others a { margin-right: 14px; }
+  code { background: #0004; padding: 1px 6px; border-radius: 6px; word-break: break-all; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon.png" alt="Switch app icon: a fan of 2 of hearts, ace of spades and jack of clubs">
+    <div>
+      <h1>Switch</h1>
+      <p class="tag">The fast two-player card game. Get rid of your cards first; first to 100 points loses.</p>
+    </div>
+  </header>
+
+  <div class="download">
+    <div>
+      <a class="btn" href="https://github.com/infinitejest69/switch-download/releases/latest/download/Switch.apk">⬇ Download for Android</a>
+      <div class="meta" id="meta">Free · no ads · no accounts · Android 8 or newer</div>
+      <div class="meta others">Other devices:
+        <a href="https://github.com/infinitejest69/switch-download/releases/latest/download/Switch-armeabi-v7a.apk">older 32-bit phones</a>
+        <a href="https://github.com/infinitejest69/switch-download/releases/latest/download/Switch-x86_64.apk">Intel tablets / Chromebooks</a>
+      </div>
+    </div>
+    <div class="qr"><img src="img/qr.svg" alt="QR code linking to this page"></div>
+    <div class="qrnote">On a computer? Scan this with your phone to open this page there.</div>
+  </div>
+
+  <div class="shots">
+    <img src="img/menu.png" alt="Switch menu screen">
+    <img src="img/game.png" alt="A game in progress against the computer">
+    <img src="img/win.png" alt="Winning a round, with confetti">
+  </div>
+
+  <section>
+    <h2>Install it</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>1. Download</h3>
+        <p>Tap <b>Download for Android</b> on your phone or tablet. Most devices need the main download.</p>
+      </div>
+      <div class="card">
+        <h3>2. Allow the install</h3>
+        <p>Open the downloaded file. Android asks to allow installs from your browser or Files app: allow it, then tap <b>Install</b>.</p>
+        <p>Play Protect may say it doesn't recognise the app, because it isn't from Google Play. Tap <b>More details → Install anyway</b>.</p>
+      </div>
+      <div class="card">
+        <h3>3. Stay up to date</h3>
+        <p>Download again here when there's a new version: it installs over the old one.</p>
+        <p>Or let <a href="https://obtainium.imranr.dev/">Obtainium</a> update it automatically: <b>Add app</b> and paste <code>https://github.com/infinitejest69/switch-download</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The game</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>How to play</h3>
+        <p>Match the top card's suit or number, or play an Ace. Play sets of the same number or runs in one suit. Tricks: <b>2</b> or pick up 2, <b>8</b> or wait, <b>Jack</b> it back, <b>Ace</b> it to anything. The full rules are in the app.</p>
+      </div>
+      <div class="card">
+        <h3>Play the computer, or a friend</h3>
+        <p>Play the computer, or <b>Wi-Fi Versus</b> a friend on the same Wi-Fi: one hosts, the other joins. No internet or sign-up needed.</p>
+      </div>
+      <div class="card">
+        <h3>Privacy</h3>
+        <p>Switch collects no data: no accounts, ads, analytics or tracking. Its network permission is only used for Wi-Fi Versus, on your own network.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><span id="version"></span>Made with <a href="https://bevyengine.org/">Bevy</a>.
+      Fonts: DejaVu Sans (Bitstream Vera licence) and Roboto (SIL Open Font Licence).
+      Voice: <a href="https://github.com/rhasspy/piper">Piper</a> with the CSTR VCTK corpus
+      (University of Edinburgh, CC BY 4.0).</p>
+  </footer>
+</main>
+<script>
+  // Show the current version and download size from the latest GitHub release.
+  fetch("https://api.github.com/repos/infinitejest69/switch-download/releases/latest")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      const apk = (rel.assets || []).find(a => a.name === "Switch.apk");
+      const mb = apk ? ` · ${Math.round(apk.size / 1048576)} MB` : "";
+      document.getElementById("meta").textContent =
+        `Version ${rel.tag_name.replace(/^v/, "")}${mb} · free · no ads · no accounts · Android 8 or newer`;
+      document.getElementById("version").textContent = `Switch ${rel.tag_name}. `;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
